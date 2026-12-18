@@ -1,0 +1,51 @@
+PUT /learn_orders_demo
+{
+  "settings": {"number_of_shards": 1, "number_of_replicas": 0},
+  "mappings": {"dynamic": "strict", "properties": {
+    "region": {"type": "keyword"},
+    "product": {"type": "keyword"},
+    "title": {"type": "text", "analyzer": "standard"},
+    "amount_cents": {"type": "long"},
+    "order_date": {"type": "date"}
+  }}
+}
+
+PUT /learn_orders_demo/_doc/9001?refresh=wait_for
+{"region":"华东","product":"机械键盘","title":"Mechanical Keyboard","amount_cents":29900,"order_date":"2026-09-01"}
+
+PUT /learn_orders_demo/_doc/9002?refresh=wait_for
+{"region":"华北","product":"无线鼠标","title":"Wireless Mouse","amount_cents":17900,"order_date":"2026-09-02"}
+
+PUT /learn_orders_demo/_doc/9003?refresh=wait_for
+{"region":"华东","product":"机械键盘","title":"Wireless Mechanical Keyboard","amount_cents":29900,"order_date":"2026-09-03"}
+
+GET /learn_orders_demo/_doc/9002
+
+
+POST /learn_orders_demo/_analyze
+{"field":"title","text":"Wireless Mechanical Keyboard"}
+
+POST /learn_orders_demo/_search
+{
+  "query": {"bool": {
+    "must": [{"match":{"title":"wireless"}}],
+    "filter": [{"term":{"region":"华东"}},{"range":{"amount_cents":{"gte":20000}}}]
+  }}
+}
+
+POST /learn_orders_demo/_search
+{
+  "size": 0,
+  "aggs": {
+    "by_region": {"terms":{"field":"region","size":10},
+      "aggs":{"sales":{"sum":{"field":"amount_cents"}}}},
+    "total": {"sum":{"field":"amount_cents"}}
+  }
+}
+
+POST /learn_orders_demo/_update/9002?refresh=wait_for
+{"doc":{"title":"Wireless Optical Mouse"}}
+
+GET /learn_orders_demo/_doc/9002
+
+

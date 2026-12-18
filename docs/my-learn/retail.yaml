@@ -1,0 +1,808 @@
+ontology:
+  name: retail
+  status: ACTIVE
+objects:
+- name: customer
+  displayName: Customer
+  displayName_CN: 客户维度表
+  description: 客户维度表
+  description_CN: 客户维度表
+  status: ACTIVE
+  source_type: TABLE
+  primary_key:
+  - cust_sk
+  type: ENTITY
+  visibility: PUBLIC
+  tags:
+    dimension: 'true'
+  properties:
+    raw_table: dim_customer
+    layer: dim
+    business_root: customer
+    raw_comment: 客户维度表
+  fields:
+  - name: cust
+    displayName: Cust
+    displayName_CN: 客户代理键
+    description: 客户代理键
+    description_CN: 客户代理键
+    data_type: LONG
+    is_nullable: true
+    range_constraint:
+      min: 1001.0
+      max: 1003.0
+    tags:
+      surrogate_key: 'true'
+    properties:
+      raw_column: cust_sk
+      physical_type: BIGINT
+      is_primary_key: true
+      raw_comment: 客户代理键
+      sample_values:
+      - '1001'
+      - '1002'
+      - '1003'
+      sample_distinct_count: 3
+      sample_row_count: 3
+      null_rate: 0.0
+      fill_rate: 1.0
+      numeric_mean: 1002.0
+      numeric_median: 1002.0
+      numeric_min: 1001.0
+      numeric_max: 1003.0
+      most_frequent: '1001'
+  - name: cust_id
+    displayName: Cust Id
+    displayName_CN: 客户编号
+    description: 客户编号
+    description_CN: 客户编号
+    data_type: STRING
+    is_nullable: false
+    constraints:
+    - NOT_NULL
+    tags:
+      dimension: 'true'
+    properties:
+      raw_column: cust_id
+      physical_type: VARCHAR(32)
+      raw_comment: 客户编号
+      sample_values:
+      - C001
+      - C002
+      - C003
+      sample_distinct_count: 3
+      sample_row_count: 3
+      null_rate: 0.0
+      fill_rate: 1.0
+      most_frequent: C001
+  - name: cust_name
+    displayName: Cust Name
+    displayName_CN: 客户名称
+    description: 客户名称
+    description_CN: 客户名称
+    data_type: STRING
+    is_nullable: false
+    constraints:
+    - NOT_NULL
+    tags:
+      dimension: 'true'
+    properties:
+      raw_column: cust_name
+      physical_type: VARCHAR(128)
+      raw_comment: 客户名称
+      sample_values:
+      - 张三
+      - 李四
+      - 王五
+      sample_distinct_count: 3
+      sample_row_count: 3
+      null_rate: 0.0
+      fill_rate: 1.0
+      most_frequent: 张三
+  - name: gender_cd
+    displayName: Gender Cd
+    displayName_CN: 性别编码 0=未知,1=男,2=女
+    description: 性别编码 0=未知,1=男,2=女
+    description_CN: 性别编码 0=未知,1=男,2=女
+    data_type: INTEGER
+    is_nullable: true
+    constraints:
+    - ENUM
+    enum_values:
+    - '0'
+    - '1'
+    - '2'
+    range_constraint:
+      min: 1.0
+      max: 2.0
+    tags:
+      dimension: 'true'
+      pii: 'true'
+    properties:
+      raw_column: gender_cd
+      physical_type: TINYINT
+      raw_comment: 性别编码 0=未知,1=男,2=女
+      sample_values:
+      - '1'
+      - '2'
+      sample_distinct_count: 2
+      sample_row_count: 3
+      sensitivity: QUASI_IDENTIFIER
+      null_rate: 0.0
+      fill_rate: 1.0
+      numeric_mean: 1.333
+      numeric_median: 1.0
+      numeric_min: 1.0
+      numeric_max: 2.0
+      most_frequent: '1'
+  - name: region
+    displayName: Region
+    displayName_CN: 所属区域
+    description: 所属区域
+    description_CN: 所属区域
+    data_type: STRING
+    is_nullable: true
+    tags:
+      dimension: 'true'
+    properties:
+      raw_column: region
+      physical_type: VARCHAR(64)
+      raw_comment: 所属区域
+      sample_values:
+      - 华东
+      - 华北
+      sample_distinct_count: 2
+      sample_row_count: 3
+      null_rate: 0.0
+      fill_rate: 1.0
+      most_frequent: 华东
+  - name: create
+    displayName: Create
+    displayName_CN: 创建时间
+    description: 创建时间
+    description_CN: 创建时间
+    data_type: TIMESTAMP
+    is_nullable: true
+    tags:
+      audit: 'true'
+    properties:
+      raw_column: create_ts
+      physical_type: TIMESTAMP
+      raw_comment: 创建时间
+      time_granularity: SECOND
+  - name: update
+    displayName: Update
+    displayName_CN: 更新时间
+    description: 更新时间
+    description_CN: 更新时间
+    data_type: TIMESTAMP
+    is_nullable: true
+    tags:
+      audit: 'true'
+    properties:
+      raw_column: update_ts
+      physical_type: TIMESTAMP
+      raw_comment: 更新时间
+      time_granularity: SECOND
+- name: product
+  displayName: Product
+  displayName_CN: 商品维度表
+  description: 商品维度表
+  description_CN: 商品维度表
+  status: ACTIVE
+  source_type: TABLE
+  primary_key:
+  - prod_sk
+  type: ENTITY
+  visibility: PUBLIC
+  tags:
+    dimension: 'true'
+  properties:
+    raw_table: dim_product
+    layer: dim
+    business_root: product
+    raw_comment: 商品维度表
+  fields:
+  - name: prod
+    displayName: Prod
+    displayName_CN: 商品代理键
+    description: 商品代理键
+    description_CN: 商品代理键
+    data_type: LONG
+    is_nullable: true
+    range_constraint:
+      min: 2001.0
+      max: 2002.0
+    tags:
+      surrogate_key: 'true'
+    properties:
+      raw_column: prod_sk
+      physical_type: BIGINT
+      is_primary_key: true
+      raw_comment: 商品代理键
+      sample_values:
+      - '2001'
+      - '2002'
+      sample_distinct_count: 2
+      sample_row_count: 2
+      null_rate: 0.0
+      fill_rate: 1.0
+      numeric_mean: 2001.5
+      numeric_median: 2002.0
+      numeric_min: 2001.0
+      numeric_max: 2002.0
+      most_frequent: '2001'
+  - name: prod_cd
+    displayName: Prod Cd
+    displayName_CN: 商品编码
+    description: 商品编码
+    description_CN: 商品编码
+    data_type: STRING
+    is_nullable: false
+    constraints:
+    - NOT_NULL
+    - ENUM
+    enum_values:
+    - P001
+    - P002
+    tags:
+      dimension: 'true'
+    properties:
+      raw_column: prod_cd
+      physical_type: VARCHAR(32)
+      raw_comment: 商品编码
+      sample_values:
+      - P001
+      - P002
+      sample_distinct_count: 2
+      sample_row_count: 2
+      null_rate: 0.0
+      fill_rate: 1.0
+      most_frequent: P001
+  - name: prod_name
+    displayName: Prod Name
+    displayName_CN: 商品名称
+    description: 商品名称
+    description_CN: 商品名称
+    data_type: STRING
+    is_nullable: false
+    constraints:
+    - NOT_NULL
+    tags:
+      dimension: 'true'
+    properties:
+      raw_column: prod_name
+      physical_type: VARCHAR(256)
+      raw_comment: 商品名称
+      sample_values:
+      - 机械键盘
+      - 无线鼠标
+      sample_distinct_count: 2
+      sample_row_count: 2
+      null_rate: 0.0
+      fill_rate: 1.0
+      most_frequent: 机械键盘
+  - name: category
+    displayName: Category
+    displayName_CN: 商品类目
+    description: 商品类目
+    description_CN: 商品类目
+    data_type: STRING
+    is_nullable: true
+    tags:
+      dimension: 'true'
+    properties:
+      raw_column: category
+      physical_type: VARCHAR(64)
+      raw_comment: 商品类目
+      sample_values:
+      - 数码外设
+      sample_distinct_count: 1
+      sample_row_count: 2
+      null_rate: 0.0
+      fill_rate: 1.0
+      most_frequent: 数码外设
+  - name: price
+    displayName: Price
+    displayName_CN: 标准售价
+    description: 标准售价
+    description_CN: 标准售价
+    data_type: DOUBLE
+    is_nullable: true
+    range_constraint:
+      min: 89.5
+      max: 299.0
+    tags:
+      measure: 'true'
+    properties:
+      raw_column: price
+      physical_type: DECIMAL(12,2)
+      raw_comment: 标准售价
+      sample_values:
+      - '299.00'
+      - '89.50'
+      sample_distinct_count: 2
+      sample_row_count: 2
+      null_rate: 0.0
+      fill_rate: 1.0
+      numeric_mean: 194.25
+      numeric_median: 299.0
+      numeric_min: 89.5
+      numeric_max: 299.0
+      most_frequent: '299.00'
+- name: sales_order
+  displayName: Sales Order
+  displayName_CN: 销售订单事实表
+  description: 销售订单事实表
+  description_CN: 销售订单事实表
+  status: ACTIVE
+  source_type: TABLE
+  primary_key:
+  - order_sk
+  type: TRANSACTION
+  visibility: PUBLIC
+  tags:
+    fact: 'true'
+  properties:
+    raw_table: fact_sales_order
+    layer: fact
+    business_root: sales_order
+    raw_comment: 销售订单事实表
+  fields:
+  - name: order
+    displayName: Order
+    displayName_CN: 订单代理键
+    description: 订单代理键
+    description_CN: 订单代理键
+    data_type: LONG
+    is_nullable: true
+    range_constraint:
+      min: 9001.0
+      max: 9003.0
+    tags:
+      surrogate_key: 'true'
+    properties:
+      raw_column: order_sk
+      physical_type: BIGINT
+      is_primary_key: true
+      raw_comment: 订单代理键
+      sample_values:
+      - '9001'
+      - '9002'
+      - '9003'
+      sample_distinct_count: 3
+      sample_row_count: 3
+      null_rate: 0.0
+      fill_rate: 1.0
+      numeric_mean: 9002.0
+      numeric_median: 9002.0
+      numeric_min: 9001.0
+      numeric_max: 9003.0
+      most_frequent: '9001'
+  - name: cust
+    displayName: Cust
+    displayName_CN: 客户代理键
+    description: 客户代理键
+    description_CN: 客户代理键
+    data_type: LONG
+    is_nullable: false
+    constraints:
+    - NOT_NULL
+    range_constraint:
+      min: 1001.0
+      max: 1003.0
+    tags:
+      surrogate_key: 'true'
+    properties:
+      raw_column: cust_sk
+      physical_type: BIGINT
+      raw_comment: 客户代理键
+      sample_values:
+      - '1001'
+      - '1002'
+      - '1003'
+      sample_distinct_count: 3
+      sample_row_count: 3
+      null_rate: 0.0
+      fill_rate: 1.0
+      numeric_mean: 1002.0
+      numeric_median: 1002.0
+      numeric_min: 1001.0
+      numeric_max: 1003.0
+      most_frequent: '1001'
+  - name: prod
+    displayName: Prod
+    displayName_CN: 商品代理键
+    description: 商品代理键
+    description_CN: 商品代理键
+    data_type: LONG
+    is_nullable: false
+    constraints:
+    - NOT_NULL
+    range_constraint:
+      min: 2001.0
+      max: 2002.0
+    tags:
+      surrogate_key: 'true'
+    properties:
+      raw_column: prod_sk
+      physical_type: BIGINT
+      raw_comment: 商品代理键
+      sample_values:
+      - '2001'
+      - '2002'
+      sample_distinct_count: 2
+      sample_row_count: 3
+      null_rate: 0.0
+      fill_rate: 1.0
+      numeric_mean: 2001.333
+      numeric_median: 2001.0
+      numeric_min: 2001.0
+      numeric_max: 2002.0
+      most_frequent: '2001'
+  - name: order_amt
+    displayName: Order Amt
+    displayName_CN: 订单金额
+    description: 订单金额
+    description_CN: 订单金额
+    data_type: DOUBLE
+    is_nullable: false
+    constraints:
+    - NOT_NULL
+    range_constraint:
+      min: 179.0
+      max: 299.0
+    tags:
+      measure: 'true'
+    properties:
+      raw_column: order_amt
+      physical_type: DECIMAL(16,2)
+      raw_comment: 订单金额
+      sample_values:
+      - '299.00'
+      - '179.00'
+      sample_distinct_count: 2
+      sample_row_count: 3
+      unit: currency
+      null_rate: 0.0
+      fill_rate: 1.0
+      numeric_mean: 259.0
+      numeric_median: 299.0
+      numeric_min: 179.0
+      numeric_max: 299.0
+      most_frequent: '299.00'
+  - name: order_qty
+    displayName: Order Qty
+    displayName_CN: 订单数量
+    description: 订单数量
+    description_CN: 订单数量
+    data_type: INTEGER
+    is_nullable: false
+    constraints:
+    - NOT_NULL
+    range_constraint:
+      min: 1.0
+      max: 2.0
+    tags:
+      measure: 'true'
+    properties:
+      raw_column: order_qty
+      physical_type: INT
+      raw_comment: 订单数量
+      sample_values:
+      - '1'
+      - '2'
+      sample_distinct_count: 2
+      sample_row_count: 3
+      unit: count
+      null_rate: 0.0
+      fill_rate: 1.0
+      numeric_mean: 1.333
+      numeric_median: 1.0
+      numeric_min: 1.0
+      numeric_max: 2.0
+      most_frequent: '1'
+  - name: discount_amt
+    displayName: Discount Amt
+    displayName_CN: 优惠金额
+    description: 优惠金额
+    description_CN: 优惠金额
+    data_type: DOUBLE
+    is_nullable: true
+    default_value: '0'
+    range_constraint:
+      min: 0.0
+      max: 30.0
+    tags:
+      measure: 'true'
+    properties:
+      raw_column: discount_amt
+      physical_type: DECIMAL(16,2)
+      raw_comment: 优惠金额
+      sample_values:
+      - '0.00'
+      - '30.00'
+      sample_distinct_count: 2
+      sample_row_count: 3
+      unit: currency
+      null_rate: 0.0
+      fill_rate: 1.0
+      numeric_mean: 10.0
+      numeric_median: 0.0
+      numeric_min: 0.0
+      numeric_max: 30.0
+      most_frequent: '0.00'
+  - name: order_status
+    displayName: Order Status
+    displayName_CN: 订单状态 0=草稿,1=已支付,2=已发货,3=已取消
+    description: 订单状态 0=草稿,1=已支付,2=已发货,3=已取消
+    description_CN: 订单状态 0=草稿,1=已支付,2=已发货,3=已取消
+    data_type: INTEGER
+    is_nullable: false
+    constraints:
+    - NOT_NULL
+    - ENUM
+    enum_values:
+    - '0'
+    - '1'
+    - '2'
+    - '3'
+    range_constraint:
+      min: 1.0
+      max: 2.0
+    tags:
+      dimension: 'true'
+    properties:
+      raw_column: order_status
+      physical_type: TINYINT
+      raw_comment: 订单状态 0=草稿,1=已支付,2=已发货,3=已取消
+      sample_values:
+      - '1'
+      - '2'
+      sample_distinct_count: 2
+      sample_row_count: 3
+      null_rate: 0.0
+      fill_rate: 1.0
+      numeric_mean: 1.333
+      numeric_median: 1.0
+      numeric_min: 1.0
+      numeric_max: 2.0
+      most_frequent: '1'
+  - name: order_date
+    displayName: Order Date
+    displayName_CN: 下单日期
+    description: 下单日期
+    description_CN: 下单日期
+    data_type: DATE
+    is_nullable: false
+    constraints:
+    - NOT_NULL
+    tags:
+      dimension: 'true'
+    properties:
+      raw_column: order_date
+      physical_type: DATE
+      raw_comment: 下单日期
+      sample_values:
+      - '2026-09-01'
+      - '2026-09-02'
+      - '2026-09-03'
+      sample_distinct_count: 3
+      sample_row_count: 3
+      time_granularity: DAY
+      null_rate: 0.0
+      fill_rate: 1.0
+      most_frequent: '2026-09-01'
+  - name: is_del
+    displayName: Is Del
+    displayName_CN: 删除标记
+    description: 删除标记
+    description_CN: 删除标记
+    data_type: INTEGER
+    is_nullable: true
+    default_value: '0'
+    constraints:
+    - ENUM
+    enum_values:
+    - '0'
+    range_constraint:
+      min: 0.0
+      max: 0.0
+    tags:
+      flag: 'true'
+      boolean: 'true'
+    properties:
+      raw_column: is_del_flg
+      physical_type: TINYINT
+      raw_comment: 删除标记
+      sample_values:
+      - '0'
+      sample_distinct_count: 1
+      sample_row_count: 3
+      is_boolean: true
+      null_rate: 0.0
+      fill_rate: 1.0
+      numeric_mean: 0.0
+      numeric_median: 0.0
+      numeric_min: 0.0
+      numeric_max: 0.0
+      most_frequent: '0'
+  - name: create
+    displayName: Create
+    displayName_CN: 创建时间
+    description: 创建时间
+    description_CN: 创建时间
+    data_type: TIMESTAMP
+    is_nullable: true
+    tags:
+      audit: 'true'
+    properties:
+      raw_column: create_ts
+      physical_type: TIMESTAMP
+      raw_comment: 创建时间
+      time_granularity: SECOND
+- name: region_code
+  displayName: Region Code
+  displayName_CN: 区域码表
+  description: 区域码表
+  description_CN: 区域码表
+  status: ACTIVE
+  source_type: LOGICAL_ENTITY
+  primary_key:
+  - region_cd
+  type: REFERENCE
+  visibility: PUBLIC
+  tags:
+    dimension: 'true'
+    reference: 'true'
+  properties:
+    raw_table: dim_region_code
+    layer: dim
+    business_root: region_code
+    raw_comment: 区域码表
+    primary_key_source: NAME_RULE
+  fields:
+  - name: region_cd
+    displayName: Region Cd
+    data_type: STRING
+    is_nullable: false
+    constraints:
+    - NOT_NULL
+    tags:
+      dimension: 'true'
+    properties:
+      raw_column: region_cd
+      physical_type: VARCHAR(16)
+      is_primary_key: true
+  - name: region_name
+    displayName: Region Name
+    data_type: STRING
+    is_nullable: false
+    constraints:
+    - NOT_NULL
+    tags:
+      dimension: 'true'
+    properties:
+      raw_column: region_name
+      physical_type: VARCHAR(64)
+relations:
+- name: sales_order_references_customer
+  displayName_CN: sales_order 引用 customer
+  from: sales_order
+  to: customer
+  join_condition: fact_sales_order.cust_sk = dim_customer.cust_sk
+  from_columns:
+  - cust_sk
+  to_columns:
+  - cust_sk
+  link_type: references
+  multiplicity: N:1
+  join_type: INNER
+  direction_label:
+    from_role: sales_order
+    to_role: customer
+  is_active: true
+  properties:
+    from_physical_table: fact_sales_order
+    to_physical_table: dim_customer
+    origin: PHYSICAL_FOREIGN_KEY
+- name: sales_order_references_product
+  displayName_CN: sales_order 引用 product
+  from: sales_order
+  to: product
+  join_condition: fact_sales_order.prod_sk = dim_product.prod_sk
+  from_columns:
+  - prod_sk
+  to_columns:
+  - prod_sk
+  link_type: references
+  multiplicity: N:1
+  join_type: INNER
+  direction_label:
+    from_role: sales_order
+    to_role: product
+  is_active: true
+  properties:
+    from_physical_table: fact_sales_order
+    to_physical_table: dim_product
+    origin: PHYSICAL_FOREIGN_KEY
+metrics:
+- name: sales_order_order
+  displayName_CN: 订单代理键
+  type: MEASURE
+  expression: COUNT(DISTINCT order_sk)
+  filter: is_del_flg = 0
+  time_grain: DAY
+  grain_to_date: false
+  dimensions:
+  - customer
+  - product
+  properties:
+    agg: COUNT_DISTINCT
+    object: sales_order
+    raw_column: order_sk
+    std_type: LONG
+- name: sales_order_order_amt
+  displayName_CN: 订单金额
+  type: MEASURE
+  expression: SUM(order_amt)
+  filter: is_del_flg = 0
+  time_grain: DAY
+  grain_to_date: false
+  dimensions:
+  - customer
+  - product
+  properties:
+    agg: SUM
+    object: sales_order
+    raw_column: order_amt
+    std_type: DOUBLE
+- name: sales_order_order_qty
+  displayName_CN: 订单数量
+  type: MEASURE
+  expression: SUM(order_qty)
+  filter: is_del_flg = 0
+  time_grain: DAY
+  grain_to_date: false
+  dimensions:
+  - customer
+  - product
+  properties:
+    agg: SUM
+    object: sales_order
+    raw_column: order_qty
+    std_type: INTEGER
+- name: sales_order_discount_amt
+  displayName_CN: 优惠金额
+  type: MEASURE
+  expression: SUM(discount_amt)
+  filter: is_del_flg = 0
+  time_grain: DAY
+  grain_to_date: false
+  dimensions:
+  - customer
+  - product
+  properties:
+    agg: SUM
+    object: sales_order
+    raw_column: discount_amt
+    std_type: DOUBLE
+- name: sales_order_is_del
+  displayName_CN: 删除标记
+  type: MEASURE
+  expression: SUM(is_del_flg)
+  filter: is_del_flg = 0
+  time_grain: DAY
+  grain_to_date: false
+  dimensions:
+  - customer
+  - product
+  properties:
+    agg: SUM
+    object: sales_order
+    raw_column: is_del_flg
+    std_type: INTEGER
+actions: [
+  ]
+runbooks: [
+  ]
